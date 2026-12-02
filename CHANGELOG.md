@@ -1,3 +1,16 @@
+# [4.4.0](https://github.com/hrmuilibrary/hrm_ui_library/compare/4.3.0...4.4.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* add removeLocalStorageItem helper ([b96b8e7](https://github.com/hrmuilibrary/hrm_ui_library/commit/b96b8e73ffd073388f6711cddae91328d9b77faf))
+* clear stored user role on unauthorized redirect ([9be2fd8](https://github.com/hrmuilibrary/hrm_ui_library/commit/9be2fd8ff89c4804250ad827a1f36fde19488a29))
+
+
+### Features
+
+* switch release workflow to NPM_AUTH_TOKEN secret ([d25f874](https://github.com/hrmuilibrary/hrm_ui_library/commit/d25f874423a810058df43a4c32bd149b70d73f9c))
+
 # [4.3.0](https://github.com/hrmuilibrary/hrm_ui_library/compare/4.2.0...4.3.0) (2026-10-15)
 
 
