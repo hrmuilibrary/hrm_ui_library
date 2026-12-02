@@ -1,7 +1,9 @@
 import { notify } from '../components/Snackbar'
-import { STATUS_CODE, MESSAGE_TYPE } from '../type'
+import { MESSAGE_TYPE, STATUS_CODE } from '../type'
 import { getTranslationLocale } from './locale'
 import { getModulePrefix } from './get-module-prefix'
+import { STORE_KEYS } from '../consts'
+import { removeLocalStorageItem } from './storage'
 
 const ROUTE_CONFIGS = {
   authorization: {
@@ -34,16 +36,22 @@ export const checkAuthorization = (statusCode: STATUS_CODE): void => {
 
     const appPrefix = getModulePrefix()
 
+    const clearUserInfo = () => {
+      ;[STORE_KEYS.userActiveRole].forEach(removeLocalStorageItem)
+    }
+
     fetch(`${window.location.origin}${appPrefix}${ROUTE_CONFIGS.authorization.session}`)
       .then((res) => res.json())
       .then((res) => {
         if (res?.isAuthenticated) {
           window.location.href = `${window.location.origin}${appPrefix}${ROUTE_CONFIGS.authorization.logout}`
         } else {
+          clearUserInfo()
           window.location.href = `${window.location.origin}${appPrefix}${ROUTE_CONFIGS.authorization.login}?returnUrl=${encodedReturnUrl}`
         }
       })
       .catch(() => {
+        clearUserInfo()
         window.location.href = `${window.location.origin}${appPrefix}${ROUTE_CONFIGS.authorization.login}?returnUrl=${encodedReturnUrl}`
       })
   }
@@ -51,14 +59,14 @@ export const checkAuthorization = (statusCode: STATUS_CODE): void => {
     notify({
       text: LOCALIZATION[language].permissionDenied,
       type: MESSAGE_TYPE.error,
-      toastId: new Date().getTime()
+      toastId: Date.now()
     })
   }
   if (statusCode === STATUS_CODE.BAD_REQUEST || statusCode === STATUS_CODE.SERVER_ISSUE) {
     notify({
       text: LOCALIZATION[language].badRequest,
       type: MESSAGE_TYPE.error,
-      toastId: new Date().getTime()
+      toastId: Date.now()
     })
   }
 }
