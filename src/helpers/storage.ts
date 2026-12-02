@@ -16,3 +16,6 @@ export const setLocalStorageItem = (key: string, value: unknown): void => {
   }
   localStorage.setItem(key, JSON.stringify(value))
 }
+export const removeLocalStorageItem = (key: string): void => {
+  localStorage.removeItem(key)
+}
